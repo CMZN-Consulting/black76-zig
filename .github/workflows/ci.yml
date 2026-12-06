@@ -1,8 +1,7 @@
 # The gate this repository exists to be, run on itself.
 #
-# No third-party actions: the Zig toolchain is fetched from ziglang.org at a
-# pinned version and checked by hand. Fewer moving parts, and nothing to trust
-# that you cannot read here.
+# CI installs Zig from ziglang.org at the pinned version and uses the
+# repository's locked formatter dependency for the source formatting check.
 name: ci
 
 # Branch pushes and PRs only — a tag adds no code, and its commit was already
@@ -66,8 +65,15 @@ jobs:
           zig version
           test "$(zig version)" = "${ZIG_VERSION}"
 
-      - name: Formatting
-        run: zig fmt --check .
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: "1.4.5"
+
+      - name: Install formatter
+        run: bun install --frozen-lockfile
+
+      - name: Check formatting
+        run: bun run format:check
 
       # THE FULL MODE x LANE-WIDTH MATRIX, because each cell answers a
       # different question and the three modes are not interchangeable:

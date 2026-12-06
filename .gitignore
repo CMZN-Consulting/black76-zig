@@ -2,3 +2,4 @@
 zig-out/
 bench/results/
 __pycache__/
+node_modules/

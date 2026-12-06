@@ -1,0 +1,5 @@
+# Keep the formatter scoped to the Zig sources and package manifest.
+*
+!*/
+!*.zig
+!*.zon

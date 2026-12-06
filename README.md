@@ -94,7 +94,7 @@ guard order is five `if`s in a row that nobody has to reconstruct.
 
 ## Try it
 
-Needs [Zig 0.17.0](https://ziglang.org/download/). Nothing else — no package registry, no network,
+Building and testing the pricer needs only [Zig 0.17.0](https://ziglang.org/download/). No package registry, no network,
 no C library, and since v2 not even the compiler's own `exp` and `log`.
 
 ```sh
@@ -110,6 +110,12 @@ zig build -Doptimize=ReleaseFast          # libblack76.so and libblack76.a into 
 
 `zig build test` prints nothing when it passes. A green run that chatters teaches you to stop
 reading it.
+
+### Formatting the Zig sources
+
+With Zig 0.17.0 and Bun 1.4.5 on your path, run `bun install --frozen-lockfile` once.
+Use `bun run format:check` to check the Zig and ZON files, or `bun run format` to write the
+canonical output. Both commands use the shared [CMZN formatter](https://github.com/CMZN-Consulting/formatter).
 
 ### Using it from Zig
 

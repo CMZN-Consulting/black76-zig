@@ -1,0 +1,12 @@
+{
+  "name": "black76-zig",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "format": "formatter write",
+    "format:check": "formatter check"
+  },
+  "devDependencies": {
+    "@cmzn-consulting/formatter": "github:CMZN-Consulting/formatter#105f326c178c95f404499c6cb2be28020bc600b2"
+  }
+}
