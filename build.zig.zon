@@ -15,6 +15,7 @@
         "tests",
         "vectors",
         "LICENSE.md",
+        "THIRD_PARTY_NOTICES",
         "README.md",
     },
     .dependencies = .{},

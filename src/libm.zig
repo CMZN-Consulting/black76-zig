@@ -16,7 +16,7 @@
 //! this repository, the numbers no longer depend on which compiler_rt or libc
 //! was linked. `tests/libm_test.zig` holds each function to bit-identity with
 //! the compiler_rt originals over tens of millions of samples and every special
-//! value.
+//! value. Upstream license texts and source references are in THIRD_PARTY_NOTICES.
 //!
 //! No allocation, no tables built at runtime, no branches on data: special
 //! cases are resolved with `@select`, so every lane runs the same instructions.

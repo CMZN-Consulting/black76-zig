@@ -580,7 +580,9 @@ the number is in the table above rather than in this sentence.
 
 ## Licence
 
-MIT. See [LICENSE.md](LICENSE.md).
+The project uses the [MIT license](LICENSE.md). The math routines in
+[libm.zig](src/libm.zig) carry the [upstream notices](THIRD_PARTY_NOTICES).
+The library build installs both files under `share/licenses/black76-zig/` in its install prefix.
 
 ---
 

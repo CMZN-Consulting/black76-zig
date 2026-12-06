@@ -111,8 +111,13 @@ jobs:
       - name: Re-capture at the narrowest lane width
         run: zig build reproduce -Dcpu=baseline
 
-      - name: Build the library
-        run: zig build -Doptimize=ReleaseFast
+      - name: Build the library and verify its notices
+        run: |
+          set -euo pipefail
+          zig build -Doptimize=ReleaseFast
+          for notice in LICENSE.md THIRD_PARTY_NOTICES; do
+            cmp "$notice" "zig-out/share/licenses/black76-zig/$notice"
+          done
 
       # Informational: a number in the log, so a regression is visible in the
       # history. Shared runners are noisy; this does not gate.

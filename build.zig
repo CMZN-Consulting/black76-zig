@@ -77,6 +77,8 @@ pub fn build(b: *std.Build) void {
         .linkage = .static,
     });
     b.installArtifact(static);
+    b.installFile("LICENSE.md", "share/licenses/black76-zig/LICENSE.md");
+    b.installFile("THIRD_PARTY_NOTICES", "share/licenses/black76-zig/THIRD_PARTY_NOTICES");
 
     // Reference fixture reader, shipped alongside the pricer. It names the
     // kernel's `Kind`, so it imports the kernel module rather than the file:
