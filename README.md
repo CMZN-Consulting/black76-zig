@@ -119,6 +119,8 @@ canonical output. Both commands use the shared [CMZN formatter](https://github.c
 
 ### Using it from Zig
 
+Inside this repository, `build.zig` wires `src/black76.zig` as an internal module named `"black76"` via `b.createModule` and installs the shared and static `libblack76` libraries; it does not currently export named package modules via `b.addModule` for downstream `dep.module("black76")` imports. Within this build graph (or after wiring `src/black76.zig` with its `libm` and `normal` imports):
+
 ```zig
 const b76 = @import("black76");
 
@@ -554,7 +556,8 @@ a single number.
 
 The fixture format is one JSON object per line and needs no JSON library to read: find the key,
 take the next sixteen hex digits. `src/fixture.zig` is the reference implementation of that, and
-it is shipped as part of the library rather than hidden in the test, because anyone porting this
+it lives under `src/` alongside the pricer rather than hidden in `tests/` (wired as an internal
+module in `build.zig`, not exported via `b.addModule`), because anyone porting this
 has to read the file before they can port anything. It fills a buffer you own, or allocates exactly
 the header's `vector_count` with an allocator you pass; there is no third way.
 
