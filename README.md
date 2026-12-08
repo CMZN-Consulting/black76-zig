@@ -574,7 +574,7 @@ for spread and nothing else. Scale is a real axis rather than padding, because g
 forward.
 
 The other 348 exist to break a careless port: the three degenerate branches at the money, both sides
-of Guards 1–4 including exactly on each threshold (Guard 5 is not yet in the fixture), guard
+of Guards 1–4 including exactly on each threshold (Guard 5 is not in the fixture), guard
 precedence among Guards 1–4, invalid inputs, deep wings, and saturated tails.
 
 ---
