@@ -9,8 +9,10 @@ answer one question with numbers instead of opinions:
 > `black76_greeks_batch`, by how much, and does any of them move a bit?
 
 The literature says the answer for a ~14 KB kernel (`14,414 B` `.text` on
-x86-64 `ReleaseFast`, up from ~3 KB in v1 before in-tree `exp`/`log` and
-the v2 CDF; still well inside Neoverse V2's 64 KB L1I) should be "almost
+x86-64 `ReleaseFast` from the root README's 2026-08-30 size table, commit
+`b5ce99d`, when the repository pinned Zig 0.16.0—the commit record names no
+compiler directly—up from ~3 KB in v1 before in-tree `exp`/`log` and the v2
+CDF; still well inside Neoverse V2's 64 KB L1I) should be "almost
 none of them, and none should move a bit". The instrument is built so that either
 answer is a finding: every run replays the 3,516 golden vectors first, and a
 variant that changes a bit fails loudly before any timing is reported.
@@ -154,7 +156,9 @@ All environment variables; every value is recorded in `meta.json`.
   used in its AArch64 write-up. Add flags with `BOLT_EXTRA_FLAGS`.
 - BOLT on the `.so` itself is a separate experiment: `llvm-bolt libblack76.so
   -instrument ...` works in recent LLVM, but the library is still a small
-  `.text` artifact (`14,414 B` on x86-64 `ReleaseFast`, up from ~700 aarch64
+  `.text` artifact (`14,414 B` on x86-64 `ReleaseFast` from the root README's
+  2026-08-30 size table, commit `b5ce99d`, when the repository pinned Zig
+  0.16.0—the commit record names no compiler directly—up from ~700 aarch64
   instructions in the August v1 baseline); run it if you want the number, but
   read section 4 first.
 
