@@ -50,9 +50,10 @@ This one has **five early exits**, checked in a fixed order:
 | 4     | `sigma * sqrt(ttm) < 1e-10` | volatility so small the maths breaks down |
 | 5     | `sigma * sqrt(ttm) > 1e10`  | volatility so large the arithmetic leaves the representable range |
 
-Guard 5 is the newer one and it is the reason the band is two-sided; it is not yet covered in the
-3,516-vector fixture or `tests/golden_test.zig` (which pin Guards 1–4), and the section on the
-large end below says what it returns and why the threshold is where it is.
+Guard 5 is the newer one and it is the reason the band is two-sided; the 3,516-vector fixture
+does not pin it and no test in `tests/golden_test.zig` asserts its values or its threshold
+(both pin Guards 1–4), and the section on the large end below says what it returns and why the
+threshold is where it is.
 
 Three of those return "the intrinsic value" — what the option is worth right now, ignoring any
 future. And on the single most important input in options — **exactly at the money, where the
