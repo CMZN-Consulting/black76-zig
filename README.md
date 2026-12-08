@@ -2,10 +2,10 @@
 
 [![ci](https://github.com/CMZN-Consulting/black76-zig/actions/workflows/ci.yml/badge.svg)](https://github.com/CMZN-Consulting/black76-zig/actions/workflows/ci.yml)
 
-A Black-76 option pricer in Zig, and — the actual point — **3,516 golden vectors that pin every
-bit of its output.** Version 2: the normal distribution, `exp` and `log` now live in this
-repository, the batch path prices eight options per instruction on AVX-512, and the numbers depend
-on nothing outside the tree.
+A Black-76 option pricer in Zig (`1.1.0`, model v3′, fixture schema `black76-golden/3`), and — the
+actual point — **3,516 golden vectors that pin every bit of its output.** Since model v2, the
+normal distribution, `exp` and `log` live in this repository, the batch path prices eight options
+per instruction on AVX-512, and the numbers depend on nothing outside the tree.
 
 ---
 
@@ -246,7 +246,7 @@ move is `2.22e-16` — one ulp of 1.0.
 **The conditional logarithm is the part worth reading**, because the obvious "more precise" form is
 measurably worse. Splitting `ln(F/K)` into `ln(F) − ln(K)` unconditionally subtracts two nearly
 equal numbers whenever `F ≈ K`, which is a catastrophic cancellation exactly where the book is:
-against a 60-digit reference it is **8.8× less accurate in `d1` overall and 8.6× at the money**.
+against a high-precision reference it is **8.8× less accurate in `d1` overall and 8.6× at the money**.
 `ln(F/K)` forms the ratio in one rounding and takes a logarithm near 1, where a logarithm is most
 accurate. So each form is used only in the regime where it is the accurate one, and the fallback
 predicate tests `>= floatMin` rather than `> 0` — a **subnormal** ratio passes a nonzero test having
@@ -259,7 +259,7 @@ to 1.77e-16 over 5.9 million checks. The v2 numbers are kept in
 
 ---
 
-## What the numbers depend on
+## What the fixture is actually pinned to
 
 An honest golden-vector file has to say what it is a golden vector *of*. This one is captured by a
 specific compiler, and the header line of the fixture records exactly which:
@@ -434,7 +434,7 @@ gamma = 0x0000000000000000     (+0.0)
 theta = 0x8000000000000000     (−0.0)
 ```
 
-**Negative zero.** In the v2 fixture, 141 deltas and 558 thetas are negative zero. Every zero gamma
+**Negative zero.** In the current fixture (unchanged from v2), 141 deltas and 558 thetas are negative zero. Every zero gamma
 and every zero vega is positive zero. Most decimal formatters will print several of those the same
 way, and every one of them compares equal under `==`.
 
