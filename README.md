@@ -434,7 +434,7 @@ gamma = 0x0000000000000000     (+0.0)
 theta = 0x8000000000000000     (−0.0)
 ```
 
-**Negative zero.** In the current fixture (unchanged from v2), 141 deltas and 558 thetas are negative zero. Every zero gamma
+**Negative zero.** In the current fixture, as in v2, 141 deltas and 558 thetas are negative zero. Every zero gamma
 and every zero vega is positive zero. Most decimal formatters will print several of those the same
 way, and every one of them compares equal under `==`.
 
