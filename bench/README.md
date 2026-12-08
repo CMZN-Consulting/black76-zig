@@ -8,8 +8,10 @@ answer one question with numbers instead of opinions:
 > post-link optimisation with LLVM BOLT — changes the throughput of
 > `black76_greeks_batch`, by how much, and does any of them move a bit?
 
-The literature says the answer for a ~3 KB kernel should be "almost none of
-them, and none should move a bit". The instrument is built so that either
+The literature says the answer for a ~14 KB kernel (`14,414 B` `.text` on
+x86-64 `ReleaseFast`, up from ~3 KB in v1 before in-tree `exp`/`log` and
+the v2 CDF; still well inside Neoverse V2's 64 KB L1I) should be "almost
+none of them, and none should move a bit". The instrument is built so that either
 answer is a finding: every run replays the 3,516 golden vectors first, and a
 variant that changes a bit fails loudly before any timing is reported.
 
@@ -22,7 +24,6 @@ has the literature and the priors; this file is the operating manual.
 
 ```sh
 git clone https://github.com/CMZN-Consulting/black76-zig && cd black76-zig
-git checkout research/graviton4-whole-binary-optimization
 bash bench/setup_graviton.sh          # zig 0.17.0, perf, python3, taskset, llvm-bolt (Ubuntu)
 sudo sysctl kernel.perf_event_paranoid=1
 bench/run_matrix.sh                    # ~10-15 min at the defaults; prints the report
@@ -62,7 +63,7 @@ One row per lever. Everything not named in the row is Zig's default.
 | `v2-lto-full` / `v2-lto-thin` | `-Dlto=full` / `thin` | does LTO across the driver/kernel boundary buy anything |
 | `v2-sections` | `-Dsections=true` | function/data sections + `--gc-sections` |
 | `v2-nofp` | `-Domit-frame-pointer=true` | Zig keeps frame pointers in ReleaseFast; what do they cost |
-| `v2-small` | `ReleaseSmall -Dcpu=neoverse_v2` | what size-first codegen costs on a core whose L1I holds the kernel 20× over |
+| `v2-small` | `ReleaseSmall -Dcpu=neoverse_v2` | what size-first codegen costs on a core whose 64 KB L1I holds the whole kernel several times over |
 | `v2-safe` | `ReleaseSafe` | the price of runtime safety (informational) |
 | `v2-relocs` | `-Demit-relocs=true -Dbench-libc=true` | the BOLT input; should time identically to `v2` |
 | `v2-bolt` | `bench/bolt.sh` on `v2-relocs` | post-link layout optimisation (ext-TSP, hfsort, hot/cold split) |
@@ -142,8 +143,8 @@ All environment variables; every value is recorded in `meta.json`.
   `.fini_array` entry for BOLT to patch (`bolt_fini_anchor`). Static, no-libc
   executables are exempt from the check, which is why `v2-relocs` is built
   with `-Dbench-libc=true` only for the driver — the library never links libc
-  and its `exp`/`log` stay Zig's (verified: with libc linked, `exp` and `log`
-  are still `LOCAL HIDDEN` symbols from compiler_rt, not glibc imports).
+  and its `exp`/`log` come from this repository's `src/libm.zig`, not glibc or
+  `compiler_rt` imports (see root README, "exp and log are in the tree").
 - Graviton4 has **no BRBE** (Neoverse V2 is Armv9.0; BRBE is 9.1+), so there
   is no LBR-equivalent branch stack. That leaves instrumentation (exact edge
   counts), `perf2bolt -nl` (PC samples; the BOLT paper measured up to 5%
@@ -152,8 +153,10 @@ All environment variables; every value is recorded in `meta.json`.
   -split-all-cold -split-eh` is BOLT's own recommended set and the one Arm
   used in its AArch64 write-up. Add flags with `BOLT_EXTRA_FLAGS`.
 - BOLT on the `.so` itself is a separate experiment: `llvm-bolt libblack76.so
-  -instrument ...` works in recent LLVM but the library has ~700 instructions
-  and 7 calls; run it if you want the number, but read section 4 first.
+  -instrument ...` works in recent LLVM, but the library is still a small
+  `.text` artifact (`14,414 B` on x86-64 `ReleaseFast`, up from ~700 aarch64
+  instructions in the August v1 baseline); run it if you want the number, but
+  read section 4 first.
 
 ## Emulated smoke test (no Graviton at hand)
 
